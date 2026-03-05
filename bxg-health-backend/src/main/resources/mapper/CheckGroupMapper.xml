@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.itheima.mapper.CheckGroupMapper">
+
+    <!-- 新增检查组 -->
+    <insert id="add" parameterType="com.itheima.pojo.CheckGroup" useGeneratedKeys="true" keyProperty="id">
+        insert into t_checkgroup(code, name, helpCode, sex, remark, attention)
+        values(#{code}, #{name}, #{helpCode}, #{sex}, #{remark}, #{attention})
+    </insert>
+
+    <!-- 新增检查组与检查项的关联关系 -->
+    <insert id="addCheckGroupCheckItem">
+        insert into t_checkgroup_checkitem(checkgroup_id, checkitem_id)
+        values
+        <foreach collection="checkitemIds" item="checkitemId" separator=",">
+            (#{checkgroupId}, #{checkitemId})
+        </foreach>
+    </insert>
+
+</mapper>
